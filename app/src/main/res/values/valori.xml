@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Presepe</string>
+    <string name="manca_webview">Questo dispositivo non ha il componente «Android System WebView», necessario per mostrare il presepe. Installalo o aggiornalo dal Play Store e riapri l\'app.</string>
+    <color name="notte">#0A1136</color>
+    <style name="Presepe" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/notte</item>
+    </style>
+</resources>

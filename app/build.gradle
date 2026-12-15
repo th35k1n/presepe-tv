@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Ogni compilazione su GitHub ha un numero più alto: così la nuova versione si installa sopra la vecchia.
+def numero = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'local.presepe.tv'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'local.presepe.tv'
+        minSdk 26
+        targetSdk 35
+        versionCode numero
+        versionName "1.${numero}"
+    }
+
+    signingConfigs {
+        // Chiave per uso personale, volutamente non segreta: serve solo a poter aggiornare l'app.
+        personale {
+            storeFile file('presepe.keystore')
+            storePassword 'presepe-tv'
+            keyAlias 'presepe'
+            keyPassword 'presepe-tv'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.personale
+        }
+        release {
+            signingConfig signingConfigs.personale
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    androidResources {
+        noCompress 'mp3'
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
